@@ -1,0 +1,6 @@
+{
+  "requires": ["athena", "areia", "hades", "horae", "mawu", "nabu"],
+  "build": {
+    "args": ["-r"]
+  }
+}

@@ -1,3 +1,6 @@
+#![warn(clippy::all)]
+#![warn(clippy::pedantic)]
+
 use athena::process::{SchedulerPolicy, set_scheduler};
 use nabu::{XffValue, serde::write};
 
