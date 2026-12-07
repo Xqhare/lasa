@@ -1,5 +1,12 @@
 {
   "all": true,
+  "build":  {},
+  "test": {},
+  "doc": {},
+  "clippy": {},
+  "format": {},
+  "update": {},
+  "license": {},
   "requires": ["athena", "areia", "hades", "horae", "mawu", "nabu"],
   "build": {
     "args": ["-r"]
