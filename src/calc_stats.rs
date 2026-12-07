@@ -76,8 +76,8 @@ pub fn calculate_statistics(db_obj: &mut Object) -> &Object {
         "total_downtime_seconds",
         XffValue::from(monthly_sum.as_secs_f64()),
     );
-    let stats_ptr = db_obj.get("statistics").unwrap().as_object().unwrap();
-    stats_ptr
+    
+    (db_obj.get("statistics").unwrap().as_object().unwrap()) as _
 }
 
 /// 1x 2x O(1) lookups
@@ -108,24 +108,27 @@ fn get_sums(db_obj: &Object) -> (Duration, Duration, Duration, Utc) {
             let all_time_sum = construct_all_time_sum(history);
             if let Some(year) = history.get(&current_year.to_string()) {
                 let year = year.as_object().unwrap();
-                let yearly_sum = Duration::from_secs_f64(year
-                    .get("yearly_sum_seconds")
-                    .unwrap()
-                    .into_number()
-                    .unwrap()
-                    .into_f64()
-                    .unwrap());
-
-                if let Some(month) = year.get(&current_month.to_string()) {
-                    let monthly_sum = Duration::from_secs_f64(month
-                        .as_object()
-                        .unwrap()
-                        .get("monthly_sum_seconds")
+                let yearly_sum = Duration::from_secs_f64(
+                    year.get("yearly_sum_seconds")
                         .unwrap()
                         .into_number()
                         .unwrap()
                         .into_f64()
-                        .unwrap());
+                        .unwrap(),
+                );
+
+                if let Some(month) = year.get(&current_month.to_string()) {
+                    let monthly_sum = Duration::from_secs_f64(
+                        month
+                            .as_object()
+                            .unwrap()
+                            .get("monthly_sum_seconds")
+                            .unwrap()
+                            .into_number()
+                            .unwrap()
+                            .into_f64()
+                            .unwrap(),
+                    );
                     (all_time_sum, yearly_sum, monthly_sum)
                 } else {
                     // Today's month has no data - new month with no boot yet or something went terribly wrong
@@ -152,12 +155,11 @@ fn get_sums(db_obj: &Object) -> (Duration, Duration, Duration, Utc) {
 /// 1x O(n) where n is the number of years
 fn construct_all_time_sum(history: &Object) -> Duration {
     let mut sum_dur = Duration::ZERO;
-    for (_key, value) in history.iter() {
-        if let Some(year_obj) = value.as_object() {
-            if let Some(sum) = year_obj.get("yearly_sum_seconds") {
+    for (_key, value) in history {
+        if let Some(year_obj) = value.as_object()
+            && let Some(sum) = year_obj.get("yearly_sum_seconds") {
                 sum_dur += Duration::from_secs_f64(sum.into_number().unwrap().into_f64().unwrap());
             }
-        }
     }
     sum_dur
 }

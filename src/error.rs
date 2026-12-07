@@ -16,14 +16,14 @@ pub enum LasaError {
 impl std::fmt::Display for LasaError {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
-            LasaError::EnvironmentError(err) => write!(f, "Environment error: {}", err),
-            LasaError::SettingProcessPriority(err) => write!(f, "Process priority error: {}", err),
-            LasaError::Generic(err) => write!(f, "Error: {}", err),
-            LasaError::CommandExecution(err) => write!(f, "Command execution error: {}", err),
-            LasaError::Parsing(err) => write!(f, "Parsing error: {}", err),
-            LasaError::DataStorage(err) => write!(f, "Data storage error: {}", err),
+            LasaError::EnvironmentError(err) => write!(f, "Environment error: {err}"),
+            LasaError::SettingProcessPriority(err) => write!(f, "Process priority error: {err}"),
+            LasaError::Generic(err) => write!(f, "Error: {err}"),
+            LasaError::CommandExecution(err) => write!(f, "Command execution error: {err}"),
+            LasaError::Parsing(err) => write!(f, "Parsing error: {err}"),
+            LasaError::DataStorage(err) => write!(f, "Data storage error: {err}"),
             LasaError::JournalProbeFailed => write!(f, "Journal probe failed"),
-            LasaError::NoData(err) => write!(f, "No data: {}", err),
+            LasaError::NoData(err) => write!(f, "No data: {err}"),
         }
     }
 }

@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "aequa"
 version = "1.3.1"
-source = "git+https://github.com/xqhare/aequa#f23b613d9c83f02d4a7ba22a5cbece747f75fefe"
+source = "git+https://github.com/xqhare/aequa#0d4153ed3d72f63a42231e097c06565872f9bf58"
 dependencies = [
  "nemesis",
 ]
@@ -32,7 +32,7 @@ dependencies = [
 [[package]]
 name = "hades"
 version = "1.0.0"
-source = "git+https://github.com/xqhare/hades#5bfab3b241db377855eec58c0053596e8591289f"
+source = "git+https://github.com/xqhare/hades#d3d4d4b15b1f0136159a875e8894d5366e0d751f"
 dependencies = [
  "libc",
 ]

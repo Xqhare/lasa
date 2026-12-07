@@ -52,22 +52,26 @@ fn make_history_object(sessions: &[Session]) -> Object {
 
         let (date_time_down, event_type, down_duration) = {
             match previous.session_end {
-                SessionEnd::StillRunning => unreachable!("Only the first session can be still running"),
+                SessionEnd::StillRunning => {
+                    unreachable!("Only the first session can be still running")
+                }
                 SessionEnd::Crash => (current.boot_start, "crash", std::time::Duration::ZERO),
                 SessionEnd::Shutdown(utc_timestamp) => {
-                    let duration = if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
-                        current.boot_start - utc_timestamp
-                    } else {
-                        std::time::Duration::ZERO
-                    };
+                    let duration =
+                        if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
+                            current.boot_start - utc_timestamp
+                        } else {
+                            std::time::Duration::ZERO
+                        };
                     (utc_timestamp, "reboot", duration)
                 }
                 SessionEnd::Recovered(utc_timestamp) => {
-                    let duration = if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
-                        current.boot_start - utc_timestamp
-                    } else {
-                        std::time::Duration::ZERO
-                    };
+                    let duration =
+                        if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
+                            current.boot_start - utc_timestamp
+                        } else {
+                            std::time::Duration::ZERO
+                        };
                     (utc_timestamp, "crash", duration)
                 }
             }
@@ -86,10 +90,7 @@ fn make_history_object(sessions: &[Session]) -> Object {
         if month_number == 0 {
             month_number = date_time_down.date().month;
         } else if month_number != date_time_down.date().month {
-            year.insert(
-                month_number.to_string(),
-                XffValue::from(month),
-            );
+            year.insert(month_number.to_string(), XffValue::from(month));
             (month, _) = new_month();
             month_number = date_time_down.date().month;
         }
@@ -133,14 +134,8 @@ fn make_history_object(sessions: &[Session]) -> Object {
             .as_array_mut()
             .unwrap()
             .push(XffValue::from(event));
-        month.insert(
-            "monthly_sum_seconds",
-            XffValue::from(new_sum_monthly),
-        );
-        year.insert(
-            "yearly_sum_seconds",
-            XffValue::from(new_sum_yearly),
-        );
+        month.insert("monthly_sum_seconds", XffValue::from(new_sum_monthly));
+        year.insert("yearly_sum_seconds", XffValue::from(new_sum_yearly));
     }
 
     if month_number != 0 {
@@ -160,24 +155,15 @@ fn make_history_object(sessions: &[Session]) -> Object {
 fn make_stats_object() -> Object {
     let mut all_time_stats = Object::new();
     all_time_stats.insert("uptime_percent", XffValue::from(0.0));
-    all_time_stats.insert(
-        "total_downtime_seconds",
-        XffValue::from(0.0),
-    );
+    all_time_stats.insert("total_downtime_seconds", XffValue::from(0.0));
     let mut current_year_stats = Object::new();
     current_year_stats.insert("year", XffValue::from(0));
     current_year_stats.insert("uptime_percent", XffValue::from(0.0));
-    current_year_stats.insert(
-        "total_downtime_seconds",
-        XffValue::from(0.0),
-    );
+    current_year_stats.insert("total_downtime_seconds", XffValue::from(0.0));
     let mut current_month_stats = Object::new();
     current_month_stats.insert("month", XffValue::from(0));
     current_month_stats.insert("uptime_percent", XffValue::from(0.0));
-    current_month_stats.insert(
-        "total_downtime_seconds",
-        XffValue::from(0.0),
-    );
+    current_month_stats.insert("total_downtime_seconds", XffValue::from(0.0));
 
     let mut statistics = Object::new();
     statistics.insert("all_time", all_time_stats);

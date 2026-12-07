@@ -26,22 +26,26 @@ pub fn update_database(env: &Environment) -> LasaResult<Object> {
 
         let (date_time_down, event_type, down_duration) = {
             match previous.session_end {
-                SessionEnd::StillRunning => unreachable!("Only the first session can be still running"),
+                SessionEnd::StillRunning => {
+                    unreachable!("Only the first session can be still running")
+                }
                 SessionEnd::Crash => (current.boot_start, "crash", std::time::Duration::ZERO),
                 SessionEnd::Shutdown(utc_timestamp) => {
-                    let duration = if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
-                        current.boot_start - utc_timestamp
-                    } else {
-                        std::time::Duration::ZERO
-                    };
+                    let duration =
+                        if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
+                            current.boot_start - utc_timestamp
+                        } else {
+                            std::time::Duration::ZERO
+                        };
                     (utc_timestamp, "reboot", duration)
                 }
                 SessionEnd::Recovered(utc_timestamp) => {
-                    let duration = if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
-                        current.boot_start - utc_timestamp
-                    } else {
-                        std::time::Duration::ZERO
-                    };
+                    let duration =
+                        if current.boot_start.unix_timestamp() > utc_timestamp.unix_timestamp() {
+                            current.boot_start - utc_timestamp
+                        } else {
+                            std::time::Duration::ZERO
+                        };
                     (utc_timestamp, "crash", duration)
                 }
             }
@@ -121,14 +125,8 @@ pub fn update_database(env: &Environment) -> LasaResult<Object> {
             .unwrap()
             .push(XffValue::from(event));
 
-        month.insert(
-            "monthly_sum_seconds",
-            XffValue::from(new_sum_monthly),
-        );
-        year.insert(
-            "yearly_sum_seconds",
-            XffValue::from(new_sum_yearly),
-        );
+        month.insert("monthly_sum_seconds", XffValue::from(new_sum_monthly));
+        year.insert("yearly_sum_seconds", XffValue::from(new_sum_yearly));
     }
 
     Ok(db)
