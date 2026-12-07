@@ -41,7 +41,8 @@ impl Parser {
             let start_year = parts[8].parse::<u16>().unwrap_or(1970);
 
             let time_parts: Vec<&str> = parts[7].split(':').collect();
-            let start_hour = time_parts.first()
+            let start_hour = time_parts
+                .first()
                 .and_then(|s| s.parse::<u8>().ok())
                 .unwrap_or(0);
             let start_min = time_parts
@@ -78,7 +79,8 @@ impl Parser {
                         let end_year = parts[dash_idx + 5].parse::<u16>().unwrap_or(1970);
 
                         let end_time_parts: Vec<&str> = parts[dash_idx + 4].split(':').collect();
-                        let end_hour = end_time_parts.first()
+                        let end_hour = end_time_parts
+                            .first()
                             .and_then(|s| s.parse::<u8>().ok())
                             .unwrap_or(0);
                         let end_min = end_time_parts

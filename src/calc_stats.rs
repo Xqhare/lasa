@@ -76,7 +76,7 @@ pub fn calculate_statistics(db_obj: &mut Object) -> &Object {
         "total_downtime_seconds",
         XffValue::from(monthly_sum.as_secs_f64()),
     );
-    
+
     (db_obj.get("statistics").unwrap().as_object().unwrap()) as _
 }
 
@@ -157,9 +157,10 @@ fn construct_all_time_sum(history: &Object) -> Duration {
     let mut sum_dur = Duration::ZERO;
     for (_key, value) in history {
         if let Some(year_obj) = value.as_object()
-            && let Some(sum) = year_obj.get("yearly_sum_seconds") {
-                sum_dur += Duration::from_secs_f64(sum.into_number().unwrap().into_f64().unwrap());
-            }
+            && let Some(sum) = year_obj.get("yearly_sum_seconds")
+        {
+            sum_dur += Duration::from_secs_f64(sum.into_number().unwrap().into_f64().unwrap());
+        }
     }
     sum_dur
 }
